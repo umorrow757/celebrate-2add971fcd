@@ -36,10 +36,10 @@ nav a:hover{background:rgba(152,197,234,.15)}
 .hero h1 span{display:block;color:var(--gold)}
 .hero p{font-size:19px;color:var(--silver);max-width:34ch;margin:22px 0 28px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
-.stack{position:relative;height:min(68vh,600px)}
-.stack button{position:absolute;inset:6% 12%;border:10px solid #fff;border-bottom-width:46px;padding:0;background:#fff;box-shadow:0 30px 60px rgba(0,0,0,.45);border-radius:6px;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s;overflow:hidden}
+.stack{position:relative;width:min(100%,520px,62vh);aspect-ratio:1;margin:0 auto}
+.stack button{position:absolute;inset:0;border:10px solid #fff;padding:0;background:#fff;box-shadow:0 30px 60px rgba(0,0,0,.45);border-radius:6px;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s;overflow:hidden}
 .stack img{width:100%;height:100%;object-fit:cover;display:block}
-.stack button::after{content:attr(data-c);position:absolute;bottom:-38px;left:0;right:0;color:#123;font:700 18px "Big Shoulders Display";text-align:center}
+
 .ticker{background:var(--gold);color:var(--deep);font:900 22px "Big Shoulders Display";white-space:nowrap;overflow:hidden;padding:10px 0}
 .ticker div{display:inline-block;animation:tick 40s linear infinite}
 @keyframes tick{to{transform:translateX(-50%)}}
@@ -124,7 +124,7 @@ footer .btn{background:var(--deep);color:var(--gold)}
 @keyframes eq{0%,100%{height:5px}50%{height:18px}}
 #player .tt{flex:1;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #player button{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:18px}
-@media(max-width:860px){.hero .wrap,.hgrid{grid-template-columns:minmax(0,1fr)}.stack{height:440px}.tracks{grid-template-columns:minmax(0,1fr)}.hero p{max-width:none}}
+@media(max-width:860px){.hero .wrap,.hgrid{grid-template-columns:minmax(0,1fr)}.tracks{grid-template-columns:minmax(0,1fr)}.hero p{max-width:none}}
 @media(max-width:520px){nav b{display:none}nav a{padding:10px 9px}.track{grid-template-columns:minmax(0,1fr);justify-items:start}.vinyl{width:120px}.row,.parts .row{grid-template-columns:minmax(0,1fr);gap:6px}section{padding:64px 0}.lb .pv,.lb .nx{top:auto;bottom:60px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.grid button{opacity:1;transform:none}}
 </style>
@@ -240,6 +240,9 @@ footer .btn{background:var(--deep);color:var(--gold)}
 
 <script>
 {
+try{history.scrollRestoration='manual'}catch(e){}
+if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+const toTop=()=>scrollTo(0,0);toTop();addEventListener('load',toTop);addEventListener('pageshow',toTop);
 const P=[["IMG_0504","g",770,960],["IMG_0509","g",528,960],["IMG_0531","g",1334,750],["IMG_0532","g",719,1280],["IMG_0533","g",528,960],["IMG_0535","g",528,960],["IMG_0536","g",704,960],["IMG_0537","g",717,960],["IMG_0538","g",960,717],["IMG_0540","g",720,960],["IMG_0541","g",717,960],["IMG_0542","g",717,960],["IMG_0543","g",960,717],["IMG_0544","g",717,960],["IMG_0545","g",1045,1400],["IMG_0546","g",1400,1045],["IMG_0547","g",480,640],["IMG_0548","g",540,720],["IMG_0549","g",720,540],["IMG_0550","g",240,320],["IMG_0551","g",952,1400],["IMG_0570","g",646,1400],["IMG_0572","g",646,1400],["IMG_0573","g",646,1400],["IMG_0574","g",646,1400],["IMG_0494","f",1297,1400],["IMG_0495","f",1400,788],["IMG_0498","f",1400,788],["IMG_0499","f",1290,944],["IMG_0501","f",1400,1050],["IMG_0502","f",1400,1050],["IMG_0503","f",1179,663],["IMG_0507","f",1400,1050],["IMG_0508","f",1400,933],["IMG_0511","f",933,1400],["IMG_0512","f",1400,933],["IMG_0513","f",1400,1050],["IMG_0514","f",1400,1050],["IMG_0515","f",1400,1050],["IMG_0516","f",1290,851],["IMG_0518","f",934,1400],["IMG_0519","f",934,1400],["IMG_0520","f",1400,1050],["IMG_0521","f",1400,1050],["IMG_0522","f",1050,1400],["IMG_0523","f",1400,1050],["IMG_0524","f",960,720],["IMG_0525","f",934,1400],["IMG_0529","f",960,960],["IMG_0552","f",960,960],["IMG_7633","f",1400,1050],["IMG_0517","s",1048,1400],["IMG_0527","s",1050,1400],["IMG_0528","s",960,958],["IMG_0530","s",960,959],["IMG_2656","s",282,432],["IMG_2658","s",619,799],["1677C245-A104-4932-B225-5E2EB8A2DD17","x",1050,1400],["1BABE7EF-06BA-4AC0-BFC0-BA3E46340F43","x",1400,788],["85CF2593-7874-40BC-8B19-E1681FBA7244","x",1400,788],["A24FC66E-1FDB-418C-9CB0-39C8C4492A18","x",1400,1050],["IMG_0492","x",1400,1050],["IMG_0493","x",1050,1400],["IMG_0496","x",1400,788],["IMG_0497","x",1400,941],["IMG_0500","x",1400,1050],["IMG_0505","x",1050,1400],["IMG_0510","x",1050,1400],["IMG_0526","x",933,1400],["IMG_0553","x",952,1400],["IMG_0554","x",952,1400],["IMG_0555","x",952,1400],["IMG_0556","x",952,1400],["IMG_0558","x",952,1400],["IMG_0559","x",952,1400],["IMG_0560","x",952,1400],["IMG_0561","x",1280,622],["IMG_0562","x",1400,786],["IMG_0563","x",936,1400],["IMG_0565","x",711,1400],["IMG_0567","x",711,1400],["IMG_0568","x",1400,711],["IMG_0630","x",893,1400],["IMG_0641","x",1400,1050],["IMG_0644","x",1050,1400],["IMG_0651","x",1400,1050],["IMG_0658","x",1050,1400],["IMG_0680","x",787,1400],["IMG_0682","x",787,1400],["IMG_1534","x",1125,1400],["IMG_1741","x",1400,711],["IMG_1927","x",711,1400],["IMG_1940","x",711,1400],["IMG_2387","x",750,1334],["IMG_2751","x",750,1237],["IMG_2810","x",750,1334],["IMG_3611","x",750,1334],["IMG_7155","x",1400,788],["IMG_7282","x",1050,1400],["IMG_7553","x",1050,1400],["IMG_7554","x",1050,1400],["IMG_7694","x",1170,831],["IMG_7716","x",1050,1400],["IMG_7717","x",1050,1400],["IMG_8324","x",1400,788],["IMG_8325","x",1400,788],["IMG_8340","x",1400,788],["IMG_8341","x",1400,788],["IMG_8343","x",1178,643],["IMG_8344","x",1179,654]];
 const $=s=>document.querySelector(s);
 const src=(t,s)=>'photos/'+t+(s?'_s':'')+'.jpg';
@@ -254,7 +257,7 @@ st.innerHTML=Array.from({length:NC},(_,i)=>`<button><img alt=""></button>`).join
 const sb=[...st.children];
 function fill(b,k){const p=P[order[(pos+k)%order.length]];b.dataset.t=p[0];b.dataset.c=TAGN[p[1]];b.setAttribute('aria-label','Open photo: '+TAGN[p[1]]);const im=b.querySelector('img');if(im.getAttribute('src')!==src(p[0]))im.src=src(p[0]);im.alt=TAGN[p[1]]}
 let top=0;
-function layout(){sb.forEach((b,i)=>{const k=(i-top+NC)%NC;const r=[-4,6,-9,3,-2][i];b.style.zIndex=NC-k;b.style.transform=`rotate(${k?r:-2}deg) translate(${k*10}px,${k*8}px) scale(${1-k*.04})`;b.style.opacity=k>3?0:1})}
+function layout(){sb.forEach((b,i)=>{const k=(i-top+NC)%NC;const r=[-4,6,-9,3,-2][i];b.style.zIndex=NC-k;b.style.transform=k?`translate(${k*12}px,${k*12}px) scale(${1-k*.03})`:'none';b.style.opacity=k>2?0:1})}
 sb.forEach((b,i)=>fill(b,i));layout();
 const pre=new Image();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
