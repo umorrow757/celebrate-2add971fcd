@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Congratulations, Mikaela</title>
-<meta name="claude:search" content="A celebration website congratulating Mikaela on presenting her master's thesis in psychology at Old Dominion University. Visitors throw confetti, open the celebration songs, explore sourced statistics on the path to a psychology doctorate, count her scholarly hours, and browse a filterable photo wall with a lightbox. Navy, silver and light blue party page, like a digital graduation card or tribute page.">
+<meta name="claude:search" content="A celebration website congratulating Mikaela on presenting her master's thesis in psychology at Old Dominion University. Visitors throw confetti, open the celebration songs, explore sourced statistics on the path to a psychology master's degree, count her scholarly hours, and browse a filterable photo wall with a lightbox. Navy, silver and light blue party page, like a digital graduation card or tribute page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
@@ -189,7 +189,7 @@ footer .btn{background:var(--deep);color:var(--gold)}
   <div class="wrap">
     <div class="sec-h"><h2>The odds she beat</h2><p>Psychology is one of the most popular majors in America. Only about 1 in 4 as many people go on to earn a master's in it, and she just presented her thesis to get there.</p></div>
     <div class="funnel" id="funnel"></div>
-    <p class="note" style="margin:-28px 0 40px">Psychology degrees awarded in the U.S. in one school year, 2021 to 2022. Doctor's degrees include PhD and comparable doctorates. Source: <a href="https://nces.ed.gov/programs/digest/d23/tables/dt23_318.30.asp" target="_blank" rel="noopener">NCES Digest of Education Statistics</a>, tables <a href="https://nces.ed.gov/programs/digest/d23/tables/dt23_322.10.asp" target="_blank" rel="noopener">322.10</a>, <a href="https://nces.ed.gov/programs/digest/d23/tables/dt23_323.10.asp" target="_blank" rel="noopener">323.10</a> and <a href="https://nces.ed.gov/programs/digest/d23/tables/dt23_324.10.asp" target="_blank" rel="noopener">324.10</a>.</p>
+    <p class="note" style="margin:-28px 0 40px">Psychology degrees awarded in the U.S. in one school year, 2021 to 2022. Source: <a href="https://nces.ed.gov/programs/digest/d23/tables/dt23_318.30.asp" target="_blank" rel="noopener">NCES Digest of Education Statistics</a>, tables <a href="https://nces.ed.gov/programs/digest/d23/tables/dt23_322.10.asp" target="_blank" rel="noopener">322.10</a> and <a href="https://nces.ed.gov/programs/digest/d23/tables/dt23_323.10.asp" target="_blank" rel="noopener">323.10</a>.</p>
     <div class="cards" id="cards"></div>
   </div>
 </section>
@@ -254,7 +254,7 @@ $('#v2').style.backgroundImage=`url(${src('IMG_0503',1)})`;
 document.querySelectorAll('.track').forEach(t=>t.addEventListener('click',()=>{t.classList.toggle('on')}));
 
 /* funnel */
-const F=[['Bachelor’s',129609],['Master’s',33661],['Doctor’s',6685]];
+const F=[['Bachelor’s',129609],['Master’s',33661]];
 $('#funnel').innerHTML=F.map((f,i)=>`<div class="row"><b>${f[0]} degrees in psychology</b><div class="bar${i==1?' her':''}"><span data-w="${f[1]/F[0][1]*100}">${f[1].toLocaleString()}</span></div></div>`).join('');
 
 const C=[
@@ -269,8 +269,8 @@ $('#cards').innerHTML=C.map(c=>`<div class="card"><div class="big">${c[0]}</div>
 /* hours */
 const H=[['K to 12',13*180*6.5],['Bachelor’s',120*45],['Master’s and thesis',36*45]];
 let extra=0;const base=H.reduce((a,h)=>a+h[1],0);
-function drawParts(){const all=[...H];if(extra)all.push(['PhD semesters',extra]);const mx=Math.max(...all.map(h=>h[1]));
- $('#parts').innerHTML=all.map(h=>`<div class="row"><b>${h[0]}</b><div class="bar${h[0].startsWith('PhD')?' her':''}"><span style="width:${Math.max(h[1]/mx*100,18)}%">${h[1].toLocaleString()}</span></div></div>`).join('');
+function drawParts(){const all=[...H];const mx=Math.max(...all.map(h=>h[1]));
+ $('#parts').innerHTML=all.map(h=>`<div class="row"><b>${h[0]}</b><div class="bar${''}"><span style="width:${Math.max(h[1]/mx*100,18)}%">${h[1].toLocaleString()}</span></div></div>`).join('');
  const t=base+extra;$('#equiv').innerHTML=[`${Math.round(t/24).toLocaleString()} full days`,`${(t/2080).toFixed(1)} years of 40 hour weeks`,`${Math.round(t*60).toLocaleString()} minutes`].map(s=>`<span>${s}</span>`).join('');}
 let shown=0;
 function countTo(n){const s=shown,t0=performance.now(),d=reduce?1:1600;function f(t){const p=Math.min((t-t0)/d,1),e=1-(1-p)**3;shown=Math.round(s+(n-s)*e);$('#hrs').textContent=shown.toLocaleString();if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
