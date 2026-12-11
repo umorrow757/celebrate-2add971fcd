@@ -70,6 +70,7 @@ section{padding:88px 0}
 .bar{height:58px;border-radius:12px;background:rgba(152,197,234,.12);position:relative;overflow:hidden}
 .bar span{position:absolute;inset:0 auto 0 0;width:0;min-width:96px;background:linear-gradient(90deg,var(--blue),#5fa2dc);border-radius:12px;transition:width 1.6s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;padding-left:14px;color:var(--deep);font:900 26px "Big Shoulders Display";white-space:nowrap}
 .bar.her span{background:linear-gradient(90deg,var(--gold),#ffb703)}
+.hl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-bottom:56px}.hl div{background:linear-gradient(135deg,var(--gold),#ffb703);color:var(--deep);border-radius:24px;padding:28px}.hl b{display:block;font:900 clamp(64px,9vw,104px)/1 "Big Shoulders Display"}.hl p{margin:10px 0 0;font-weight:600}.hl small{display:block;margin-top:12px;font-size:13px}.hl a{color:var(--deep)}.sub{font-size:clamp(28px,4vw,40px);margin:0 0 18px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:20px}
 .card{background:var(--card);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:8px;border:1px solid rgba(152,197,234,.2);transition:transform .25s,border-color .25s}
 .card:hover{transform:translateY(-4px);border-color:var(--gold)}
@@ -132,7 +133,7 @@ footer .btn{background:var(--deep);color:var(--gold)}
 <canvas id="fx"></canvas>
 <div id="intro" role="dialog" aria-label="Welcome"><div><h2>Congratulations, <span>Mikaela</span></h2><p>Turn your sound up.</p><button class="btn b1" id="go">Tap to celebrate</button></div></div>
 <div id="player" aria-label="Music player"><div class="pr"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="tt" id="tt"></span><button id="pp" aria-label="Pause">❚❚</button><button id="sk" aria-label="Next song">⏭</button></div></div>
-<nav><div class="wrap"><b>Mikaela</b><a href="#music">Soundtrack</a><a href="#odds">The odds</a><a href="#hours">Her hours</a><a href="#photos">Photos</a></div></nav>
+<nav><div class="wrap"><b>Mikaela</b><a href="#music">Soundtrack</a><a href="#odds">By the numbers</a><a href="#hours">Her hours</a><a href="#photos">Photos</a></div></nav>
 
 <header class="hero">
   <div class="wrap">
@@ -188,9 +189,15 @@ footer .btn{background:var(--deep);color:var(--gold)}
 
 <section id="odds">
   <div class="wrap">
-    <div class="sec-h"><h2>The odds she beat</h2><p>Psychology is one of the most popular majors in America. Only about 1 in 4 as many people go on to earn a master's in it, and she just presented her thesis to get there.</p></div>
+    <div class="sec-h"><h2>A momentous accomplishment</h2><p>A master's thesis puts her in rare company. Here is what that looks like in the numbers.</p></div>
+    <div class="hl" id="hl"></div>
+    <h3 class="sub">How few go this far in psychology</h3>
     <div class="funnel" id="funnel"></div>
     <p class="note" style="margin:-28px 0 40px">Psychology degrees awarded in the U.S. in one school year, 2021 to 2022. Source: <a href="https://nces.ed.gov/programs/digest/d23/tables/dt23_318.30.asp" target="_blank" rel="noopener">NCES Digest of Education Statistics</a>, tables <a href="https://nces.ed.gov/programs/digest/d23/tables/dt23_322.10.asp" target="_blank" rel="noopener">322.10</a> and <a href="https://nces.ed.gov/programs/digest/d23/tables/dt23_323.10.asp" target="_blank" rel="noopener">323.10</a>.</p>
+    <h3 class="sub">A field she is helping grow</h3>
+    <div class="funnel" id="growth"></div>
+    <p class="note" style="margin:-28px 0 40px">Psychology master's degrees awarded in the U.S. each school year. Source: <a href="https://nces.ed.gov/programs/digest/d23/tables/dt23_323.10.asp" target="_blank" rel="noopener">NCES Digest table 323.10</a>.</p>
+    <h3 class="sub">More of the story</h3>
     <div class="cards" id="cards"></div>
   </div>
 </section>
@@ -264,10 +271,23 @@ document.querySelectorAll('.track').forEach(t=>t.addEventListener('click',()=>{t
 const F=[['Bachelor’s',129609],['Master’s',33661]];
 $('#funnel').innerHTML=F.map((f,i)=>`<div class="row"><b>${f[0]} degrees in psychology</b><div class="bar${i==1?' her':''}"><span data-w="${f[1]/F[0][1]*100}">${f[1].toLocaleString()}</span></div></div>`).join('');
 
+const HL=[
+ [9,'%','Fewer than 1 in 10 Black adults hold a master\u2019s as their highest degree, and Black women are 65% of that group. Mikaela is joining them.','U.S. Census Bureau 2024 data, via JBHE','https://jbhe.com/2025/09/three-in-ten-black-americans-over-age-25-hold-a-bachelors-degree/'],
+ [14.4,'%','Share of all U.S. adults 25 and older with any advanced degree, master\u2019s included.','U.S. Census Bureau, 2021','https://www.census.gov/newsroom/press-releases/2022/educational-attainment.html'],
+ [26,'','Psychology master\u2019s degrees for every 100 psychology bachelor\u2019s degrees awarded in 2021 to 2022.','NCES Digest tables 322.10 and 323.10','https://nces.ed.gov/programs/digest/d23/tables/dt23_323.10.asp']];
+$('#hl').innerHTML=HL.map(h=>`<div><b data-n="${h[0]}" data-u="${h[1]}">0${h[1]}</b><p>${h[2]}</p><small>Source: <a href="${h[4]}" target="_blank" rel="noopener">${h[3]}</a></small></div>`).join('');
+const G=[['1970 to 1971',5717],['2012 to 2013',27787],['2021 to 2022',33661]];
+$('#growth').innerHTML=G.map((g,i)=>`<div class="row"><b>${g[0]}</b><div class="bar${i==2?' her':''}"><span data-w="${g[1]/G[2][1]*100}">${g[1].toLocaleString()}</span></div></div>`).join('');
+const ho=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;ho.unobserve(e.target);
+ if(e.target.id=='growth'){e.target.querySelectorAll('span').forEach(s=>s.style.width=s.dataset.w+'%');return}
+ e.target.querySelectorAll('b[data-n]').forEach(b=>{const n=+b.dataset.n,u=b.dataset.u,dp=n%1?1:0,t0=performance.now();
+  (function f(t){const p=Math.min((t-t0)/1400,1);b.textContent=(n*(1-(1-p)**3)).toFixed(dp)+u;if(p<1)requestAnimationFrame(f)})(t0)})}),{threshold:.3});
+ho.observe($('#hl'));ho.observe($('#growth'));
 const C=[
- ['1 in 4','For every 100 psychology bachelor\u2019s degrees awarded in 2021 to 2022, only about 26 psychology master\u2019s degrees were awarded the same year.','NCES Digest tables 322.10 and 323.10','https://nces.ed.gov/programs/digest/d23/tables/dt23_323.10.asp'],
- ['3,455','Black women who earned a master\u2019s degree in psychology in 2020 to 2021, out of 25,694 women who earned one.','NCES Digest table 323.50','https://nces.ed.gov/programs/digest/d22/tables/dt22_323.50.asp'],
+ ['13%','Black women\u2019s share of the 25,694 psychology master\u2019s degrees earned by women in 2020 to 2021 (3,455 degrees), up from 3,177 the year before.','NCES Digest table 323.50','https://nces.ed.gov/programs/digest/d22/tables/dt22_323.50.asp'],
  ['14%','Of all master\u2019s degrees earned by women in 2021 to 2022 (U.S. citizens and permanent residents), 14% went to Black women.','NCES Fast Facts, degrees by race and sex','https://nces.ed.gov/fastfacts/display.asp?id=72'],
+ ['29%','Share of Black women 25 and older who hold a bachelor\u2019s degree or higher (2023). A master\u2019s goes a full step beyond that.','PNPI fact sheet, American Community Survey data','https://pnpi.org/wp-content/uploads/2025/02/WomenOfColor_FactSheet_Feb25.pdf'],
+ ['24.1M','Americans whose highest degree is a master\u2019s, up 50% from 2011 to 2021.','U.S. Census Bureau, 2021','https://www.census.gov/newsroom/press-releases/2022/educational-attainment.html'],
  ['1.7M','Single mothers enrolled in college in 2015 to 2016, more than 2 in 5 of all student parents.','IWPR and Aspen Ascend, Parents in College by the Numbers','https://iwpr.org/wp-content/uploads/2020/08/C481_Parents-in-College-By-the-Numbers-Aspen-Ascend-and-IWPR.pdf'],
  ['28%','Share of single mothers who finished a degree or certificate within 6 years of starting college, compared with 57% of women without children.','IWPR, 2009 data, via The Hechinger Report','https://hechingerreport.org/new-research-shows-the-number-of-single-moms-in-college-doubled-in-12-years-so-why-arent-they-graduating/']
 ];
