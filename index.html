@@ -239,14 +239,20 @@ const src=(t,s)=>'photos/'+t+(s?'_s':'')+'.jpg';
 const TAGS={a:'All',g:'Growing up',f:'Family',x:'Friends and fun',s:'Spotlight'};
 
 /* hero stack */
-const heroPics=[['IMG_0504','Senior portrait'],['IMG_0511','Family'],['IMG_0527','Race day'],['IMG_0528','Glow'],['IMG_0509','Little Mikaela'],['IMG_0536','Big day']];
-const st=$('#stack');
-st.innerHTML=heroPics.map((p,i)=>`<button data-t="${p[0]}" data-c="${p[1]}" aria-label="Open ${p[1]} photo"><img src="${src(p[0])}" alt="${p[1]}" ${i>1?'loading="lazy"':''}></button>`).join('');
-const sb=[...st.children];let top=0;
-function layout(){sb.forEach((b,i)=>{const k=(i-top+sb.length)%sb.length;const r=[-4,6,-9,3,-2,8][i];b.style.zIndex=sb.length-k;b.style.transform=`rotate(${k?r:-2}deg) translate(${k*10}px,${k*8}px) scale(${1-k*.04})`;b.style.opacity=k>3?0:1})}
-layout();
+const TAGN={g:'Growing up',f:'Family',x:'Friends and fun',s:'Spotlight'};
+const order=[...P.keys()];for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+const first=P.findIndex(p=>p[0]=='IMG_0504');order.splice(order.indexOf(first),1);order.unshift(first);
+const st=$('#stack');const NC=5;let pos=0;
+st.innerHTML=Array.from({length:NC},(_,i)=>`<button><img alt=""></button>`).join('');
+const sb=[...st.children];
+function fill(b,k){const p=P[order[(pos+k)%order.length]];b.dataset.t=p[0];b.dataset.c=TAGN[p[1]];b.setAttribute('aria-label','Open photo: '+TAGN[p[1]]);const im=b.querySelector('img');if(im.getAttribute('src')!==src(p[0]))im.src=src(p[0]);im.alt=TAGN[p[1]]}
+let top=0;
+function layout(){sb.forEach((b,i)=>{const k=(i-top+NC)%NC;const r=[-4,6,-9,3,-2][i];b.style.zIndex=NC-k;b.style.transform=`rotate(${k?r:-2}deg) translate(${k*10}px,${k*8}px) scale(${1-k*.04})`;b.style.opacity=k>3?0:1})}
+sb.forEach((b,i)=>fill(b,i));layout();
+const pre=new Image();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(!reduce)setInterval(()=>{top=(top+1)%sb.length;layout()},2800);
+function advance(){const old=sb[top];top=(top+1)%NC;pos++;layout();setTimeout(()=>fill(old,NC-1),900);pre.src=src(P[order[(pos+NC)%order.length]][0])}
+if(!reduce)setInterval(advance,2600);
 st.addEventListener('click',e=>{const b=e.target.closest('button');if(b)openLB(P.findIndex(p=>p[0]==b.dataset.t),P)});
 
 $('#tk').textContent=('Congratulations, Mikaela  ✦  Thesis presented  ✦  ODU Psychology  ✦  We are so proud of you  ✦  ').repeat(6);
@@ -320,15 +326,15 @@ function tick(){cx.clearRect(0,0,innerWidth,innerHeight);parts=parts.filter(p=>p
 const party=()=>{burst(innerWidth*.2,innerHeight*.4,90);setTimeout(()=>burst(innerWidth*.8,innerHeight*.4,90),250);setTimeout(()=>burst(innerWidth*.5,innerHeight*.3,120),500)};
 $('#boom').addEventListener('click',party);$('#boom2').addEventListener('click',party);
 /* music: official YouTube videos via the IFrame Player API */
-const SONGS=[['SC4xMk98Pdc','Congratulations · Post Malone ft. Quavo'],['wb3TnSNPalg','Make Me Proud · Drake ft. Nicki Minaj']];
+const SONGS=[[['SC4xMk98Pdc'],'Congratulations · Post Malone ft. Quavo'],[['wb3TnSNPalg','RRREG9uATrw','wWL6ZzkiQKg','goYKIIuKKdI','0P_-ol5E0j8'],'Make Me Proud · Drake ft. Nicki Minaj']];let ci=0;
 let yt=null,ready=false,si=0,want=false;const pl=$('#player');
 const setT=()=>{$('#tt').textContent=SONGS[si][1]};setT();
-window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{videoId:SONGS[0][0],playerVars:{playsinline:1,rel:0,modestbranding:1},events:{
+window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{videoId:SONGS[0][0][0],playerVars:{playsinline:1,rel:0,modestbranding:1},events:{
  onReady:()=>{ready=true;if(want)yt.playVideo()},
  onStateChange:e=>{if(e.data===YT.PlayerState.ENDED)next();pl.classList.toggle('paused',e.data!==YT.PlayerState.PLAYING);$('#pp').textContent=e.data===YT.PlayerState.PLAYING?'❚❚':'▶'},
- onError:()=>next()}})};
+ onError:()=>{const c=SONGS[si][0];if(ci<c.length-1){ci++;yt.loadVideoById(c[ci])}else next()}}})};
 const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.body.appendChild(tag);
-function next(){si=(si+1)%SONGS.length;setT();if(ready)yt.loadVideoById(SONGS[si][0])}
+function next(){si=(si+1)%SONGS.length;ci=0;setT();if(ready)yt.loadVideoById(SONGS[si][0][0])}
 $('#pp').addEventListener('click',()=>{if(!ready)return;yt.getPlayerState()===YT.PlayerState.PLAYING?yt.pauseVideo():yt.playVideo()});
 $('#sk').addEventListener('click',next);
 
