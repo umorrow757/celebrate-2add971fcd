@@ -114,8 +114,8 @@ footer .btn{background:var(--deep);color:var(--gold)}
 #intro p{color:var(--silver);font-size:18px;margin:14px 0 30px}
 #intro .btn{font-size:20px;min-height:60px;padding:0 34px;animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.06);box-shadow:0 0 0 14px rgba(255,209,102,.15)}}
-#player{position:fixed;right:16px;bottom:16px;z-index:40;width:min(320px,calc(100vw - 32px));background:rgba(0,26,51,.95);border:1px solid rgba(152,197,234,.3);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.5);transform:translateY(140%);transition:transform .6s}
-#player.on{transform:none}#player iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0}#player.mini iframe{height:1px;aspect-ratio:auto;opacity:.01}
+#player{position:fixed;right:12px;bottom:12px;z-index:40;width:min(300px,calc(100vw - 24px));background:rgba(0,26,51,.95);border:1px solid rgba(152,197,234,.3);border-radius:999px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.5);transform:translateY(140%);transition:transform .6s}
+#player.on{transform:none}.ytbox{max-width:640px;margin:0 auto 28px;border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.4)}.ytbox iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0}
 #player .pr{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 14px}
 #player .eq{display:flex;gap:3px;align-items:end;height:18px}#player .eq i{width:4px;background:var(--gold);border-radius:2px;animation:eq .9s ease-in-out infinite}
 #player .eq i:nth-child(2){animation-delay:.2s}#player .eq i:nth-child(3){animation-delay:.4s}
@@ -131,7 +131,7 @@ footer .btn{background:var(--deep);color:var(--gold)}
 <body>
 <canvas id="fx"></canvas>
 <div id="intro" role="dialog" aria-label="Welcome"><div><h2>Congratulations, <span>Mikaela</span></h2><p>Turn your sound up.</p><button class="btn b1" id="go">Tap to celebrate</button></div></div>
-<div id="player" aria-label="Music player"><div id="yt"></div><div class="pr"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="tt" id="tt"></span><button id="pp" aria-label="Pause">❚❚</button><button id="sk" aria-label="Next song">⏭</button><button id="mn" aria-label="Minimize video">–</button></div></div>
+<div id="player" aria-label="Music player"><div class="pr"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="tt" id="tt"></span><button id="pp" aria-label="Pause">❚❚</button><button id="sk" aria-label="Next song">⏭</button></div></div>
 <nav><div class="wrap"><b>Mikaela</b><a href="#music">Soundtrack</a><a href="#odds">The odds</a><a href="#hours">Her hours</a><a href="#photos">Photos</a></div></nav>
 
 <header class="hero">
@@ -153,6 +153,7 @@ footer .btn{background:var(--deep);color:var(--gold)}
 <section id="music">
   <div class="wrap">
     <div class="sec-h"><h2>The soundtrack</h2><p>Two songs for today. Tap one to play it from the official source.</p></div>
+    <div class="ytbox"><div id="yt"></div></div>
     <div class="tracks">
       <article class="track">
         <div class="vinyl"><i id="v1"></i></div>
@@ -181,7 +182,7 @@ footer .btn{background:var(--deep);color:var(--gold)}
         </div>
       </article>
     </div>
-    <p class="note">The songs play from their official YouTube videos when the page opens. Use the player in the corner to pause or skip.</p>
+    <p class="note">The songs play from their official YouTube videos when the page opens. The video plays up here, and the music pill in the corner lets you pause or skip from anywhere on the page.</p>
   </div>
 </section>
 
@@ -330,7 +331,7 @@ const tag=document.createElement('script');tag.src='https://www.youtube.com/ifra
 function next(){si=(si+1)%SONGS.length;setT();if(ready)yt.loadVideoById(SONGS[si][0])}
 $('#pp').addEventListener('click',()=>{if(!ready)return;yt.getPlayerState()===YT.PlayerState.PLAYING?yt.pauseVideo():yt.playVideo()});
 $('#sk').addEventListener('click',next);
-$('#mn').addEventListener('click',()=>{pl.classList.toggle('mini');$('#mn').textContent=pl.classList.contains('mini')?'□':'–'});
+
 $('#go').addEventListener('click',()=>{want=true;if(ready){yt.unMute();yt.playVideo()}pl.classList.add('on');$('#intro').classList.add('gone');party()});
 }
 </script>
