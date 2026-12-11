@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Congratulations, Mikaela</title>
+<meta name="claude:search" content="A celebration website congratulating Mikaela on presenting her master's thesis in psychology at Old Dominion University. Visitors throw confetti, open the celebration songs, explore sourced statistics on the path to a psychology doctorate, count her scholarly hours, and browse a filterable photo wall with a lightbox. Navy, silver and light blue party page, like a digital graduation card or tribute page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--navy:#002a4e;--deep:#001a33;--blue:#98c5ea;--silver:#c9d1d8;--gold:#ffd166;--ink:#f4f8fc;--mute:#a9bdd0;--card:#0a3a66}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1.02;margin:0;letter-spacing:.01em}
+a{color:var(--blue)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:20;background:rgba(0,26,51,.86);backdrop-filter:blur(10px);border-bottom:1px solid rgba(152,197,234,.18)}
+nav .wrap{display:flex;gap:6px;align-items:center;height:56px;overflow-x:auto}
+nav b{font-family:"Big Shoulders Display";font-size:22px;margin-right:auto;padding-right:14px;white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:999px;white-space:nowrap;font-weight:600;font-size:15px}
+nav a:hover{background:rgba(152,197,234,.15)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font-weight:800;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.b1{background:var(--gold);color:var(--deep)}
+.b2{background:transparent;color:var(--ink);border:2px solid var(--blue)}
+/* hero */
+.hero{position:relative;background:radial-gradient(circle at 75% 40%,#0d4a80 0,var(--navy) 45%,var(--deep) 100%);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;min-height:min(88vh,760px);padding-block:48px}
+.kicker{color:var(--blue);font-weight:800;font-size:17px;margin-bottom:14px}
+.hero h1{font-size:clamp(50px,6.6vw,98px);font-weight:900}
+.hero h1 span{display:block;color:var(--gold)}
+.hero p{font-size:19px;color:var(--silver);max-width:34ch;margin:22px 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.stack{position:relative;height:min(68vh,600px)}
+.stack button{position:absolute;inset:6% 12%;border:10px solid #fff;border-bottom-width:46px;padding:0;background:#fff;box-shadow:0 30px 60px rgba(0,0,0,.45);border-radius:6px;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s;overflow:hidden}
+.stack img{width:100%;height:100%;object-fit:cover;display:block}
+.stack button::after{content:attr(data-c);position:absolute;bottom:-38px;left:0;right:0;color:#123;font:700 18px "Big Shoulders Display";text-align:center}
+.ticker{background:var(--gold);color:var(--deep);font:900 22px "Big Shoulders Display";white-space:nowrap;overflow:hidden;padding:10px 0}
+.ticker div{display:inline-block;animation:tick 40s linear infinite}
+@keyframes tick{to{transform:translateX(-50%)}}
+section{padding:88px 0}
+.sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:36px}
+.sec-h h2{font-size:clamp(40px,6vw,72px);font-weight:900}
+.sec-h p{color:var(--mute);max-width:52ch;margin:0}
+/* music */
+#music{background:var(--navy)}
+.tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.track{background:linear-gradient(135deg,#0d4a80,#062c52);border-radius:22px;padding:26px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;align-items:center;border:1px solid rgba(152,197,234,.25)}
+.vinyl{width:150px;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 2px,#1c1c1c 2px 4px);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:spin 3.5s linear infinite;animation-play-state:paused}
+.track:hover .vinyl,.track.on .vinyl{animation-play-state:running}
+.vinyl i{width:56px;aspect-ratio:1;border-radius:50%;background-size:cover;background-position:center;border:3px solid var(--gold)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.track h3{font-size:40px}
+.track .by{color:var(--blue);font-weight:600;margin:4px 0 14px}
+.track .lyric{color:var(--silver);font-style:italic;margin:0 0 16px}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.links a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;font-weight:800;text-decoration:none}
+.yt{background:#ff3d3d;color:#fff}.am{background:#fa2d48;color:#fff}.sp{background:#1ed760;color:#06210f}
+.note{color:var(--mute);font-size:14px;margin-top:18px}
+/* stats */
+#odds{background:var(--deep)}
+.funnel{display:grid;gap:14px;margin-bottom:44px}
+.row{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;align-items:center}
+.row b{font-size:15px;color:var(--silver)}
+.bar{height:58px;border-radius:12px;background:rgba(152,197,234,.12);position:relative;overflow:hidden}
+.bar span{position:absolute;inset:0 auto 0 0;width:0;min-width:96px;background:linear-gradient(90deg,var(--blue),#5fa2dc);border-radius:12px;transition:width 1.6s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;padding-left:14px;color:var(--deep);font:900 26px "Big Shoulders Display";white-space:nowrap}
+.bar.her span{background:linear-gradient(90deg,var(--gold),#ffb703)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:20px}
+.card{background:var(--card);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:8px;border:1px solid rgba(152,197,234,.2);transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.big{font:900 clamp(52px,7vw,76px)/1 "Big Shoulders Display";color:var(--gold)}
+.card p{margin:0;color:var(--ink)}
+.src{margin-top:auto;padding-top:10px;font-size:13px;color:var(--mute)}
+/* hours */
+#hours{background:linear-gradient(180deg,var(--navy),#0b3f6f)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.count{font:900 clamp(80px,14vw,170px)/.9 "Big Shoulders Display";color:var(--gold)}
+.count small{display:block;font-size:.26em;color:var(--ink);margin-top:10px}
+.parts{display:grid;gap:12px}
+.parts .row{grid-template-columns:150px minmax(0,1fr)}
+.parts .bar{height:44px}.parts .bar span{font-size:20px}
+.equiv{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.equiv span{background:rgba(255,255,255,.08);padding:8px 14px;border-radius:999px;font-weight:600}
+.foot{font-size:13px;color:var(--mute);margin-top:18px}
+/* gallery */
+#photos{background:var(--deep)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--blue);background:transparent;color:var(--ink);font-weight:700}
+.chips button[aria-pressed=true]{background:var(--blue);color:var(--deep)}
+.grid{columns:4 230px;column-gap:14px}
+.grid button{display:block;width:100%;margin:0 0 14px;padding:0;border:0;border-radius:14px;overflow:hidden;background:#0a2a4a;break-inside:avoid;opacity:0;transform:translateY(24px) scale(.98);transition:opacity .6s,transform .6s}
+.grid button.in{opacity:1;transform:none}
+.grid img{width:100%;height:auto;display:block;transition:transform .5s}
+.grid button:hover img{transform:scale(1.06)}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(0,10,22,.94);display:none;align-items:center;justify-content:center;padding:20px}
+.lb.open{display:flex}
+.lb img{max-width:min(92vw,1100px);max-height:82vh;border-radius:10px;box-shadow:0 20px 80px #000}
+.lb button{position:absolute;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:26px}
+.lb .x{top:16px;right:16px}.lb .pv{left:16px;top:50%}.lb .nx{right:16px;top:50%}
+.lb .ct{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:var(--mute)}
+footer{background:var(--gold);color:var(--deep);text-align:center;padding:70px 20px}
+footer h2{font-size:clamp(44px,8vw,96px);font-weight:900}
+footer p{font-size:19px;max-width:50ch;margin:16px auto 26px}
+footer .btn{background:var(--deep);color:var(--gold)}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:60}
+#intro{position:fixed;inset:0;z-index:70;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 40%,#0d4a80,var(--deep) 70%);transition:opacity .7s,visibility .7s}
+#intro.gone{opacity:0;visibility:hidden}
+#intro h2{font-size:clamp(48px,10vw,110px);font-weight:900}#intro h2 span{color:var(--gold);display:block}
+#intro p{color:var(--silver);font-size:18px;margin:14px 0 30px}
+#intro .btn{font-size:20px;min-height:60px;padding:0 34px;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06);box-shadow:0 0 0 14px rgba(255,209,102,.15)}}
+#player{position:fixed;right:16px;bottom:16px;z-index:40;width:min(320px,calc(100vw - 32px));background:rgba(0,26,51,.95);border:1px solid rgba(152,197,234,.3);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.5);transform:translateY(140%);transition:transform .6s}
+#player.on{transform:none}#player iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0}#player.mini iframe{height:1px;aspect-ratio:auto;opacity:.01}
+#player .pr{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 14px}
+#player .eq{display:flex;gap:3px;align-items:end;height:18px}#player .eq i{width:4px;background:var(--gold);border-radius:2px;animation:eq .9s ease-in-out infinite}
+#player .eq i:nth-child(2){animation-delay:.2s}#player .eq i:nth-child(3){animation-delay:.4s}
+#player.paused .eq i{animation-play-state:paused}
+@keyframes eq{0%,100%{height:5px}50%{height:18px}}
+#player .tt{flex:1;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#player button{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:18px}
+@media(max-width:860px){.hero .wrap,.hgrid{grid-template-columns:minmax(0,1fr)}.stack{height:440px}.tracks{grid-template-columns:minmax(0,1fr)}.hero p{max-width:none}}
+@media(max-width:520px){nav b{display:none}nav a{padding:10px 9px}.track{grid-template-columns:minmax(0,1fr);justify-items:start}.vinyl{width:120px}.row,.parts .row{grid-template-columns:minmax(0,1fr);gap:6px}section{padding:64px 0}.lb .pv,.lb .nx{top:auto;bottom:60px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.grid button{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div id="intro" role="dialog" aria-label="Welcome"><div><h2>Congratulations, <span>Mikaela</span></h2><p>Turn your sound up.</p><button class="btn b1" id="go">Tap to celebrate</button></div></div>
+<div id="player" aria-label="Music player"><div id="yt"></div><div class="pr"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="tt" id="tt"></span><button id="pp" aria-label="Pause">❚❚</button><button id="sk" aria-label="Next song">⏭</button><button id="mn" aria-label="Minimize video">–</button></div></div>
+<nav><div class="wrap"><b>Mikaela</b><a href="#music">Soundtrack</a><a href="#odds">The odds</a><a href="#hours">Her hours</a><a href="#photos">Photos</a></div></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="kicker">December 11, 2026 · Old Dominion University</div>
+      <h1>Congratulations, <span>Mikaela</span></h1>
+      <p>Today she stood up in front of the room and presented her master's thesis in Psychology at ODU. We could not be prouder.</p>
+      <div class="cta">
+        <button class="btn b1" id="boom">Throw confetti</button>
+        <a class="btn b2" href="#music">Play the songs</a>
+      </div>
+    </div>
+    <div class="stack" id="stack" aria-label="Photo highlights"></div>
+  </div>
+</header>
+<div class="ticker" aria-hidden="true"><div id="tk"></div></div>
+
+<section id="music">
+  <div class="wrap">
+    <div class="sec-h"><h2>The soundtrack</h2><p>Two songs for today. Tap one to play it from the official source.</p></div>
+    <div class="tracks">
+      <article class="track">
+        <div class="vinyl"><i id="v1"></i></div>
+        <div>
+          <h3>Congratulations</h3>
+          <div class="by">Post Malone ft. Quavo</div>
+          <p class="lyric">For the late nights, the reading lists, and every draft before the final one.</p>
+          <div class="links">
+            <a class="yt" href="https://www.youtube.com/watch?v=SC4xMk98Pdc" target="_blank" rel="noopener">Play on YouTube</a>
+            <a class="am" href="https://music.apple.com/us/search?term=Congratulations%20Post%20Malone%20Quavo" target="_blank" rel="noopener">Apple Music</a>
+            <a class="sp" href="https://open.spotify.com/search/Congratulations%20Post%20Malone%20Quavo" target="_blank" rel="noopener">Spotify</a>
+          </div>
+        </div>
+      </article>
+      <article class="track">
+        <div class="vinyl"><i id="v2"></i></div>
+        <div>
+          <h3>Make Me Proud</h3>
+          <div class="by">Drake ft. Nicki Minaj</div>
+          <p class="lyric">Because she did. Every single one of us.</p>
+          <div class="links">
+            <a class="yt" href="https://www.youtube.com/results?search_query=Drake+Make+Me+Proud+ft.+Nicki+Minaj" target="_blank" rel="noopener">Play on YouTube</a>
+            <a class="am" href="https://music.apple.com/us/search?term=Make%20Me%20Proud%20Drake%20Nicki%20Minaj" target="_blank" rel="noopener">Apple Music</a>
+            <a class="sp" href="https://open.spotify.com/search/Make%20Me%20Proud%20Drake%20Nicki%20Minaj" target="_blank" rel="noopener">Spotify</a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="note">The songs play from their official YouTube videos when the page opens. Use the player in the corner to pause or skip.</p>
+  </div>
+</section>
+
+<section id="odds">
+  <div class="wrap">
+    <div class="sec-h"><h2>The odds she beat</h2><p>Psychology is one of the most popular majors in America. Only about 1 in 4 as many people go on to earn a master's in it, and she just presented her thesis to get there.</p></div>
+    <div class="funnel" id="funnel"></div>
+    <p class="note" style="margin:-28px 0 40px">Psychology degrees awarded in the U.S. in one school year, 2021 to 2022. Doctor's degrees include PhD and comparable doctorates. Source: <a href="https://nces.ed.gov/programs/digest/d23/tables/dt23_318.30.asp" target="_blank" rel="noopener">NCES Digest of Education Statistics</a>, tables <a href="https://nces.ed.gov/programs/digest/d23/tables/dt23_322.10.asp" target="_blank" rel="noopener">322.10</a>, <a href="https://nces.ed.gov/programs/digest/d23/tables/dt23_323.10.asp" target="_blank" rel="noopener">323.10</a> and <a href="https://nces.ed.gov/programs/digest/d23/tables/dt23_324.10.asp" target="_blank" rel="noopener">324.10</a>.</p>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section id="hours">
+  <div class="wrap hgrid">
+    <div>
+      <div class="sec-h" style="margin-bottom:14px"><h2>Scholarly hours</h2></div>
+      <div class="count"><span id="hrs">0</span><small>hours of learning, from kindergarten to today's thesis</small></div>
+      <div class="equiv" id="equiv"></div>
+      <button class="btn b1" id="addsem">Count it again</button>
+    </div>
+    <div>
+      <div class="parts" id="parts"></div>
+      <p class="foot">How we counted: K to 12 is 13 years × 180 school days × 6.5 hours. College uses the federal credit hour rule (34 CFR 600.2): each credit is 1 hour in class plus 2 hours of work outside class, every week for 15 weeks, so 45 hours a credit. Bachelor's is 120 credits. Master's-level work, including the thesis, is 36 credits. Sources: <a href="https://www.pewresearch.org/short-reads/2023/09/07/in-the-u-s-180-days-of-school-is-most-common-but-length-of-school-day-varies-by-state/" target="_blank" rel="noopener">Pew Research Center</a>, <a href="https://www.law.cornell.edu/cfr/text/34/600.2" target="_blank" rel="noopener">34 CFR 600.2</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="photos">
+  <div class="wrap">
+    <div class="sec-h"><h2>Every chapter</h2><div class="chips" id="chips"></div></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<footer>
+  <h2>We love you, Mikaela</h2>
+  <p>From your family and friends, who watched every chapter and can't wait for the next one.</p>
+  <button class="btn" id="boom2">One more round of confetti</button>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <img id="lbi" alt="">
+  <button class="x" id="lbx" aria-label="Close">×</button>
+  <button class="pv" id="lbp" aria-label="Previous photo">‹</button>
+  <button class="nx" id="lbn" aria-label="Next photo">›</button>
+  <div class="ct" id="lbc"></div>
+</div>
+
+<script>
+{
+const P=[["IMG_0504","g",770,960],["IMG_0509","g",528,960],["IMG_0531","g",1334,750],["IMG_0532","g",719,1280],["IMG_0533","g",528,960],["IMG_0535","g",528,960],["IMG_0536","g",704,960],["IMG_0537","g",717,960],["IMG_0538","g",960,717],["IMG_0540","g",720,960],["IMG_0541","g",717,960],["IMG_0542","g",717,960],["IMG_0543","g",960,717],["IMG_0544","g",717,960],["IMG_0545","g",1045,1400],["IMG_0546","g",1400,1045],["IMG_0547","g",480,640],["IMG_0548","g",540,720],["IMG_0549","g",720,540],["IMG_0550","g",240,320],["IMG_0551","g",952,1400],["IMG_0570","g",646,1400],["IMG_0572","g",646,1400],["IMG_0573","g",646,1400],["IMG_0574","g",646,1400],["IMG_0494","f",1297,1400],["IMG_0495","f",1400,788],["IMG_0498","f",1400,788],["IMG_0499","f",1290,944],["IMG_0501","f",1400,1050],["IMG_0502","f",1400,1050],["IMG_0503","f",1179,663],["IMG_0507","f",1400,1050],["IMG_0508","f",1400,933],["IMG_0511","f",933,1400],["IMG_0512","f",1400,933],["IMG_0513","f",1400,1050],["IMG_0514","f",1400,1050],["IMG_0515","f",1400,1050],["IMG_0516","f",1290,851],["IMG_0518","f",934,1400],["IMG_0519","f",934,1400],["IMG_0520","f",1400,1050],["IMG_0521","f",1400,1050],["IMG_0522","f",1050,1400],["IMG_0523","f",1400,1050],["IMG_0524","f",960,720],["IMG_0525","f",934,1400],["IMG_0529","f",960,960],["IMG_0552","f",960,960],["IMG_7633","f",1400,1050],["IMG_0517","s",1048,1400],["IMG_0527","s",1050,1400],["IMG_0528","s",960,958],["IMG_0530","s",960,959],["IMG_2656","s",282,432],["IMG_2658","s",619,799],["1677C245-A104-4932-B225-5E2EB8A2DD17","x",1050,1400],["1BABE7EF-06BA-4AC0-BFC0-BA3E46340F43","x",1400,788],["85CF2593-7874-40BC-8B19-E1681FBA7244","x",1400,788],["A24FC66E-1FDB-418C-9CB0-39C8C4492A18","x",1400,1050],["IMG_0492","x",1400,1050],["IMG_0493","x",1050,1400],["IMG_0496","x",1400,788],["IMG_0497","x",1400,941],["IMG_0500","x",1400,1050],["IMG_0505","x",1050,1400],["IMG_0510","x",1050,1400],["IMG_0526","x",933,1400],["IMG_0553","x",952,1400],["IMG_0554","x",952,1400],["IMG_0555","x",952,1400],["IMG_0556","x",952,1400],["IMG_0558","x",952,1400],["IMG_0559","x",952,1400],["IMG_0560","x",952,1400],["IMG_0561","x",1280,622],["IMG_0562","x",1400,786],["IMG_0563","x",936,1400],["IMG_0565","x",711,1400],["IMG_0567","x",711,1400],["IMG_0568","x",1400,711],["IMG_0630","x",893,1400],["IMG_0641","x",1400,1050],["IMG_0644","x",1050,1400],["IMG_0651","x",1400,1050],["IMG_0658","x",1050,1400],["IMG_0680","x",787,1400],["IMG_0682","x",787,1400],["IMG_1534","x",1125,1400],["IMG_1741","x",1400,711],["IMG_1927","x",711,1400],["IMG_1940","x",711,1400],["IMG_2387","x",750,1334],["IMG_2751","x",750,1237],["IMG_2810","x",750,1334],["IMG_3611","x",750,1334],["IMG_7155","x",1400,788],["IMG_7282","x",1050,1400],["IMG_7553","x",1050,1400],["IMG_7554","x",1050,1400],["IMG_7694","x",1170,831],["IMG_7716","x",1050,1400],["IMG_7717","x",1050,1400],["IMG_8324","x",1400,788],["IMG_8325","x",1400,788],["IMG_8340","x",1400,788],["IMG_8341","x",1400,788],["IMG_8343","x",1178,643],["IMG_8344","x",1179,654]];
+const $=s=>document.querySelector(s);
+const src=(t,s)=>'photos/'+t+(s?'_s':'')+'.jpg';
+const TAGS={a:'All',g:'Growing up',f:'Family',x:'Friends and fun',s:'Spotlight'};
+
+/* hero stack */
+const heroPics=[['IMG_0504','Senior portrait'],['IMG_0511','Family'],['IMG_0527','Race day'],['IMG_0528','Glow'],['IMG_0509','Little Mikaela'],['IMG_0536','Big day']];
+const st=$('#stack');
+st.innerHTML=heroPics.map((p,i)=>`<button data-t="${p[0]}" data-c="${p[1]}" aria-label="Open ${p[1]} photo"><img src="${src(p[0])}" alt="${p[1]}" ${i>1?'loading="lazy"':''}></button>`).join('');
+const sb=[...st.children];let top=0;
+function layout(){sb.forEach((b,i)=>{const k=(i-top+sb.length)%sb.length;const r=[-4,6,-9,3,-2,8][i];b.style.zIndex=sb.length-k;b.style.transform=`rotate(${k?r:-2}deg) translate(${k*10}px,${k*8}px) scale(${1-k*.04})`;b.style.opacity=k>3?0:1})}
+layout();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce)setInterval(()=>{top=(top+1)%sb.length;layout()},2800);
+st.addEventListener('click',e=>{const b=e.target.closest('button');if(b)openLB(P.findIndex(p=>p[0]==b.dataset.t),P)});
+
+$('#tk').textContent=('Congratulations, Mikaela  ✦  Thesis presented  ✦  ODU Psychology  ✦  We are so proud of you  ✦  ').repeat(6);
+$('#v1').style.backgroundImage=`url(${src('IMG_0528',1)})`;
+$('#v2').style.backgroundImage=`url(${src('IMG_0503',1)})`;
+document.querySelectorAll('.track').forEach(t=>t.addEventListener('click',()=>{t.classList.toggle('on')}));
+
+/* funnel */
+const F=[['Bachelor’s',129609],['Master’s',33661],['Doctor’s',6685]];
+$('#funnel').innerHTML=F.map((f,i)=>`<div class="row"><b>${f[0]} degrees in psychology</b><div class="bar${i==1?' her':''}"><span data-w="${f[1]/F[0][1]*100}">${f[1].toLocaleString()}</span></div></div>`).join('');
+
+const C=[
+ ['1 in 4','For every 100 psychology bachelor\u2019s degrees awarded in 2021 to 2022, only about 26 psychology master\u2019s degrees were awarded the same year.','NCES Digest tables 322.10 and 323.10','https://nces.ed.gov/programs/digest/d23/tables/dt23_323.10.asp'],
+ ['3,455','Black women who earned a master\u2019s degree in psychology in 2020 to 2021, out of 25,694 women who earned one.','NCES Digest table 323.50','https://nces.ed.gov/programs/digest/d22/tables/dt22_323.50.asp'],
+ ['14%','Of all master\u2019s degrees earned by women in 2021 to 2022 (U.S. citizens and permanent residents), 14% went to Black women.','NCES Fast Facts, degrees by race and sex','https://nces.ed.gov/fastfacts/display.asp?id=72'],
+ ['1.7M','Single mothers enrolled in college in 2015 to 2016, more than 2 in 5 of all student parents.','IWPR and Aspen Ascend, Parents in College by the Numbers','https://iwpr.org/wp-content/uploads/2020/08/C481_Parents-in-College-By-the-Numbers-Aspen-Ascend-and-IWPR.pdf'],
+ ['28%','Share of single mothers who finished a degree or certificate within 6 years of starting college, compared with 57% of women without children.','IWPR, 2009 data, via The Hechinger Report','https://hechingerreport.org/new-research-shows-the-number-of-single-moms-in-college-doubled-in-12-years-so-why-arent-they-graduating/']
+];
+$('#cards').innerHTML=C.map(c=>`<div class="card"><div class="big">${c[0]}</div><p>${c[1]}</p><div class="src">Source: <a href="${c[3]}" target="_blank" rel="noopener">${c[2]}</a></div></div>`).join('');
+
+/* hours */
+const H=[['K to 12',13*180*6.5],['Bachelor’s',120*45],['Master’s and thesis',36*45]];
+let extra=0;const base=H.reduce((a,h)=>a+h[1],0);
+function drawParts(){const all=[...H];if(extra)all.push(['PhD semesters',extra]);const mx=Math.max(...all.map(h=>h[1]));
+ $('#parts').innerHTML=all.map(h=>`<div class="row"><b>${h[0]}</b><div class="bar${h[0].startsWith('PhD')?' her':''}"><span style="width:${Math.max(h[1]/mx*100,18)}%">${h[1].toLocaleString()}</span></div></div>`).join('');
+ const t=base+extra;$('#equiv').innerHTML=[`${Math.round(t/24).toLocaleString()} full days`,`${(t/2080).toFixed(1)} years of 40 hour weeks`,`${Math.round(t*60).toLocaleString()} minutes`].map(s=>`<span>${s}</span>`).join('');}
+let shown=0;
+function countTo(n){const s=shown,t0=performance.now(),d=reduce?1:1600;function f(t){const p=Math.min((t-t0)/d,1),e=1-(1-p)**3;shown=Math.round(s+(n-s)*e);$('#hrs').textContent=shown.toLocaleString();if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+$('#addsem').addEventListener('click',()=>{shown=0;countTo(base);burst(innerWidth/2,innerHeight*.6,80)});
+drawParts();
+
+/* gallery */
+let cur='a',list=P;
+const cnt=k=>k=='a'?P.length:P.filter(p=>p[1]==k).length;
+$('#chips').innerHTML=Object.keys(TAGS).map(k=>`<button data-k="${k}" aria-pressed="${k=='a'}">${TAGS[k]} · ${cnt(k)}</button>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -40px 0px'});
+function drawGrid(){list=cur=='a'?P:P.filter(p=>p[1]==cur);
+ $('#grid').innerHTML=list.map((p,i)=>`<button data-i="${i}" aria-label="Open photo ${i+1} of ${list.length}"><img src="${src(p[0],1)}" width="${p[2]}" height="${p[3]}" loading="lazy" alt="Photo from Mikaela's collection: ${TAGS[p[1]].toLowerCase()}"></button>`).join('');
+ document.querySelectorAll('.grid button').forEach(b=>io.observe(b));}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;document.querySelectorAll('#chips button').forEach(x=>x.setAttribute('aria-pressed',x==b));drawGrid()});
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openLB(+b.dataset.i,list)});
+drawGrid();
+
+/* lightbox */
+let li=0,ll=P;const lb=$('#lb');
+function show(){const p=ll[li];$('#lbi').src=src(p[0]);$('#lbi').alt='Photo '+(li+1);$('#lbc').textContent=`${TAGS[p[1]]} · ${li+1} of ${ll.length}`}
+function openLB(i,l){ll=l;li=Math.max(0,i);show();lb.classList.add('open');$('#lbx').focus()}
+const step=d=>{li=(li+d+ll.length)%ll.length;show()};
+$('#lbx').addEventListener('click',()=>lb.classList.remove('open'));
+$('#lbp').addEventListener('click',()=>step(-1));$('#lbn').addEventListener('click',()=>step(1));
+lb.addEventListener('click',e=>{if(e.target==lb)lb.classList.remove('open')});
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key=='Escape')lb.classList.remove('open');if(e.key=='ArrowLeft')step(-1);if(e.key=='ArrowRight')step(1)});
+let sx=0;lb.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+lb.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)step(dx<0?1:-1)});
+
+/* reveal bars and counter */
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
+ if(e.target.id=='funnel')e.target.querySelectorAll('span').forEach(s=>s.style.width=s.dataset.w+'%');
+ if(e.target.id=='hrs')countTo(base+extra);so.unobserve(e.target)}),{threshold:.3});
+so.observe($('#funnel'));so.observe($('#hrs'));
+
+/* confetti */
+const cv=$('#fx'),cx=cv.getContext('2d');let parts=[],run=false;
+function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+size();addEventListener('resize',size);
+const COL=['#98c5ea','#ffd166','#ffffff','#c9d1d8','#5fa2dc'];
+function burst(x,y,n){if(reduce)return;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=4+Math.random()*9;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6,r:Math.random()*6,s:5+Math.random()*7,c:COL[i%COL.length],w:Math.random()*.3,l:160})}if(!run){run=true;requestAnimationFrame(tick)}}
+function tick(){cx.clearRect(0,0,innerWidth,innerHeight);parts=parts.filter(p=>p.l-->0&&p.y<innerHeight+40);
+ for(const p of parts){p.vy+=.25;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.w;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()}
+ if(parts.length)requestAnimationFrame(tick);else{run=false;cx.clearRect(0,0,innerWidth,innerHeight)}}
+const party=()=>{burst(innerWidth*.2,innerHeight*.4,90);setTimeout(()=>burst(innerWidth*.8,innerHeight*.4,90),250);setTimeout(()=>burst(innerWidth*.5,innerHeight*.3,120),500)};
+$('#boom').addEventListener('click',party);$('#boom2').addEventListener('click',party);
+/* music: official YouTube videos via the IFrame Player API */
+const SONGS=[['SC4xMk98Pdc','Congratulations · Post Malone ft. Quavo'],['wb3TnSNPalg','Make Me Proud · Drake ft. Nicki Minaj']];
+let yt=null,ready=false,si=0,want=false;const pl=$('#player');
+const setT=()=>{$('#tt').textContent=SONGS[si][1]};setT();
+window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{videoId:SONGS[0][0],playerVars:{playsinline:1,rel:0,modestbranding:1},events:{
+ onReady:()=>{ready=true;if(want)yt.playVideo()},
+ onStateChange:e=>{if(e.data===YT.PlayerState.ENDED)next();pl.classList.toggle('paused',e.data!==YT.PlayerState.PLAYING);$('#pp').textContent=e.data===YT.PlayerState.PLAYING?'❚❚':'▶'},
+ onError:()=>next()}})};
+const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.body.appendChild(tag);
+function next(){si=(si+1)%SONGS.length;setT();if(ready)yt.loadVideoById(SONGS[si][0])}
+$('#pp').addEventListener('click',()=>{if(!ready)return;yt.getPlayerState()===YT.PlayerState.PLAYING?yt.pauseVideo():yt.playVideo()});
+$('#sk').addEventListener('click',next);
+$('#mn').addEventListener('click',()=>{pl.classList.toggle('mini');$('#mn').textContent=pl.classList.contains('mini')?'□':'–'});
+$('#go').addEventListener('click',()=>{want=true;if(ready){yt.unMute();yt.playVideo()}pl.classList.add('on');$('#intro').classList.add('gone');party()});
+}
+</script>
+</body>
+</html>
